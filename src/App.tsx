@@ -9,7 +9,8 @@ import {
   Menu, 
   X, 
   Copy,
-  CheckCircle2
+  CheckCircle2,
+  Search
 } from 'lucide-react';
 import { REPORT_DATA } from './data/report';
 
@@ -171,8 +172,37 @@ export default function App() {
         </main>
 
         {/* Info Panel */}
-        <aside className="hidden xl:flex w-72 border-l border-slate-200 bg-white p-6 shrink-0 flex-col">
+        <aside className="hidden xl:flex w-72 border-l border-slate-200 bg-white p-6 shrink-0 flex-col overflow-y-auto custom-scrollbar">
           <h3 className="text-sm font-bold text-slate-900 mb-6">Detalles Estratégicos</h3>
+          
+          {/* Quick Google Search */}
+          <section className="mb-8 p-4 bg-slate-50 rounded-xl border border-slate-200">
+            <span className="text-[10px] font-bold text-slate-400 uppercase block mb-3 tracking-widest">Buscador Rápido</span>
+            <div className="relative group">
+              <input 
+                type="text" 
+                id="google-search-input"
+                placeholder="Buscar en Google..." 
+                className="w-full pl-3 pr-8 py-2 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-100 transition-all font-sans"
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    window.open(`https://www.google.com/search?q=${encodeURIComponent((e.target as HTMLInputElement).value)}`, '_blank');
+                  }
+                }}
+              />
+              <button 
+                className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-300 group-focus-within:text-blue-500 transition-colors"
+                onClick={() => {
+                  const input = document.getElementById('google-search-input') as HTMLInputElement;
+                  if (input.value) window.open(`https://www.google.com/search?q=${encodeURIComponent(input.value)}`, '_blank');
+                }}
+              >
+                <Search className="w-3.5 h-3.5" />
+              </button>
+            </div>
+            <p className="text-[9px] text-slate-400 mt-2 italic leading-tight">Presiona Enter para buscar normativa externa.</p>
+          </section>
+
           <div className="space-y-8">
             <section>
               <span className="text-[10px] font-bold text-slate-400 uppercase block mb-2 tracking-widest">Resumen Ejecutivo</span>
