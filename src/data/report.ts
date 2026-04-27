@@ -9,7 +9,7 @@ export interface Section {
 export const REPORT_DATA: Section[] = [
   {
     id: "introduccion",
-    title: "Introducción e Idea Central",
+    title: "Idea Central",
     type: "text",
     content: "La referencia de Navarra confirma que sí es posible que una administración pública aborde una integración/equiparación del puesto de Auxiliar Administrativo al de Administrativo mediante acuerdo sindical. La estrategia recomendada para SACYL no debe ser una petición de conversión automática, sino denunciar un desajuste funcional estructural."
   },
